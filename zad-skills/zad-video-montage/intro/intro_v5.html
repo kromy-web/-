@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#030102}
+.L{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px}
+.grid{background:
+  linear-gradient(rgba(200,160,90,.10) 2px,transparent 2px) 0 0/270px 270px,
+  linear-gradient(90deg,rgba(200,160,90,.10) 2px,transparent 2px) 0 0/270px 270px,
+  linear-gradient(rgba(122,28,38,.42) 1px,transparent 1px) 0 0/54px 54px,
+  linear-gradient(90deg,rgba(122,28,38,.42) 1px,transparent 1px) 0 0/54px 54px,
+  radial-gradient(ellipse 80% 60% at 50% 45%,#1a0709 0%,#090304 60%,#020101 100%)}
+/* S0 / S1 */
+#s0{transform-origin:540px 900px}
+#low,#man{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#s1{transform-origin:540px 795px}
+#bp{overflow:hidden}
+#lines,#bookl{left:0;top:0;width:1080px;height:1920px;filter:brightness(1.25) drop-shadow(0 0 6px rgba(230,190,120,.55))}
+#bookl{clip-path:inset(690px 380px 1020px 380px);filter:brightness(1.6) drop-shadow(0 0 10px rgba(255,210,140,.9))}
+#scan{left:-200px;width:1480px;height:6px;background:#fff1c9;box-shadow:0 0 30px 10px rgba(230,190,110,.75),0 0 120px 40px rgba(200,140,60,.35)}
+/* S2: the real royal book */
+#s2{transform-origin:540px 1020px}
+#stage{left:0;top:0;width:1080px;height:1920px;perspective:2200px;perspective-origin:540px 1000px}
+#book{left:60px;top:700px;width:960px;height:640px;transform-style:preserve-3d;transform-origin:480px 320px}
+#bookimg{left:0;top:0;width:960px;height:640px;display:block;filter:drop-shadow(0 40px 50px rgba(0,0,0,.75))}
+.win{position:absolute;top:28px;height:497px;overflow:hidden;background-repeat:no-repeat;opacity:.93;
+  filter:sepia(.18) contrast(1.06) brightness(.97);border-radius:2px;box-shadow:inset 0 0 18px rgba(80,50,20,.45)}
+#wl{left:89px;width:361px} #wr{left:511px;width:370px}
+#leaf{left:478px;top:8px;width:427px;height:548px;transform-style:preserve-3d}
+.st{position:absolute;top:0;height:548px;transform-origin:0 50%;transform-style:preserve-3d}
+.st canvas{position:absolute;left:0;top:0;height:548px;backface-visibility:hidden}
+.st canvas.bk{transform:rotateY(180deg)}
+.sh{position:absolute;top:8px;width:427px;height:548px;pointer-events:none}
+#shR{left:478px} #shL{left:51px}
+.ink{position:absolute;top:28px;height:497px;direction:rtl;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#qr{left:511px;width:370px} #ql{left:89px;width:361px}
+.q{padding:0 26px}
+.ln{font:400 50px/1.5 'DecoType Naskh','Traditional Arabic',serif;color:#2a160c;white-space:nowrap;filter:url(#ink);opacity:.9}
+.by{margin-top:16px;font:400 36px/1.3 'DecoType Naskh','Traditional Arabic',serif;color:#7a1c1c;filter:url(#ink);opacity:.9}
+.src{margin-top:4px;font:400 26px/1.3 'DecoType Naskh','Traditional Arabic',serif;color:#6b4a30;filter:url(#ink);opacity:.8}
+.qm{font:700 70px/0.6 'Georgia',serif;color:#b08a4a;margin-bottom:10px}
+.tr{position:absolute;left:478px;width:427px;height:90px;transform-origin:0 50%;transform-style:preserve-3d}
+.tr .fa,.tr .fb{position:absolute;top:0;height:90px;line-height:90px;backface-visibility:hidden;text-align:center}
+.tr .fa{left:33px;width:370px;direction:rtl;font:400 50px/90px 'DecoType Naskh','Traditional Arabic',serif;color:#2a160c;white-space:nowrap;filter:url(#ink);opacity:.92}
+.tr .fb{left:38px;width:361px;transform:rotateY(180deg);font:italic 400 31px/90px 'Palatino Linotype','Book Antiqua',serif;color:#2a160c;white-space:nowrap;filter:url(#ink);opacity:.92}
+#title{left:0;width:1080px;top:520px;direction:rtl;text-align:center;font:700 100px/1.1 'Sakkal Majalla','Segoe UI',sans-serif;
+  color:#ecd9a8;text-shadow:0 0 28px rgba(220,170,90,.35),0 5px 20px rgba(0,0,0,.9)}
+#title span{display:inline-block}
+#dots{left:0;width:1080px;top:1366px;text-align:center}
+#dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 9px;border:1.5px solid rgba(217,181,106,.55)}
+.chip{direction:rtl;white-space:nowrap;padding:0 32px;height:68px;line-height:68px;border-radius:34px;
+  font:700 40px/68px 'Sakkal Majalla',sans-serif;color:#fbefd2;
+  background:linear-gradient(180deg,rgba(255,236,200,.20),rgba(255,236,200,.06));
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid rgba(255,236,200,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(90,30,20,.18),0 14px 30px rgba(0,0,0,.45);
+  text-shadow:0 0 12px rgba(232,194,122,.55),0 1px 2px rgba(0,0,0,.6)}
+#pool{left:90px;top:1200px;width:900px;height:420px;background:radial-gradient(ellipse 50% 45% at 50% 40%,rgba(214,160,80,.32),rgba(120,40,30,.18) 50%,transparent 75%);filter:blur(10px)}
+/* S4 */
+#guide{left:0;top:0;width:1080px;height:1920px}
+#disc{left:150px;top:490px;width:780px;height:780px;border-radius:50%;background:#020207;
+  box-shadow:0 0 0 3px rgba(181,138,69,.9),0 0 60px rgba(181,138,69,.35)}
+.pc{left:150px;top:490px;width:780px;height:780px;mix-blend-mode:lighten;will-change:transform}
+.pc img,#logo img{width:780px;height:780px;display:block}
+#logo{left:150px;top:490px;width:780px;height:780px;border-radius:50%;overflow:hidden}
+#shine{left:150px;top:490px;width:780px;height:780px;border-radius:50%;overflow:hidden;mix-blend-mode:screen}
+#shine div{position:absolute;top:-100px;width:180px;height:1000px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.55),transparent);transform:rotate(20deg)}
+.wcard{width:150px;height:210px;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 0 0 4px #efe2c2,0 10px 30px rgba(0,0,0,.6)}
+#flash{background:#fff3d6}
+#black{background:#000}
+#grain{opacity:.05;mix-blend-mode:overlay}
+#vig{background:radial-gradient(ellipse 78% 62% at 50% 46%,rgba(0,0,0,0) 50%,rgba(0,0,0,.7) 100%)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><filter id="ink" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.35"/></filter></svg>
+<div style="display:none"><img id="im_book" src="6_royalbook_clean.png"><img id="im0" src="2_mushaf_v2.png"><img id="im1" src="3_sirah_royal.png"><img id="im2" src="4_ulama.png"></div>
+<div id="bgg" class="L full grid"></div>
+<div id="s0" class="L full"><img id="low" class="L" src="0_lowangle.png"></div>
+<div id="s1" class="L full">
+  <img id="man" class="L" src="1_man.png">
+  <div id="bp" class="L full"><div class="L full grid"></div><img id="lines" class="L" src="1_man_lines.png"></div>
+  <img id="bookl" class="L" src="1_man_lines.png">
+  <div id="scan" class="L"></div>
+</div>
+
+<div id="s2" class="L full">
+  <div id="stage" class="L">
+    <div id="book" class="L">
+      <img id="bookimg" class="L" src="6_royalbook_clean.png">
+      <div id="wl" class="win"></div><div id="wr" class="win"></div>
+      <div id="qr" class="ink"></div><div id="ql" class="ink"></div>
+      <div id="rows"></div>
+      <div id="shR" class="sh"></div><div id="shL" class="sh"></div>
+      <div id="leaf" class="L"></div>
+    </div>
+  </div>
+  <div id="title" class="L"></div>
+  <div id="dots" class="L"><i></i><i></i><i></i></div>
+  <div id="pool" class="L"></div>
+  <div id="chips"></div>
+</div>
+
+<div id="s4" class="L full">
+  <div class="L full grid"></div>
+  <svg id="guide" class="L" viewBox="0 0 1080 1920" fill="none" stroke="#d9b56a" stroke-width="2">
+    <circle id="gc1" cx="540" cy="880" r="390"/>
+    <circle id="gc2" cx="540" cy="880" r="250" stroke-dasharray="6 10" opacity=".6"/>
+    <path id="gl1" d="M80 880 H1000"/><path id="gl2" d="M540 420 V1340"/>
+    <path id="gl3" d="M240 580 L840 1180" opacity=".5"/><path id="gl4" d="M840 580 L240 1180" opacity=".5"/>
+  </svg>
+  <div id="disc" class="L"></div>
+  <div id="pieces"></div>
+  <div id="logo" class="L"><img src="logo_hd.png"></div>
+  <div id="shine" class="L"><div></div></div>
+</div>
+
+<div id="vig" class="L full"></div>
+<canvas id="grain" class="L full" width="540" height="960"></canvas>
+<div id="flash" class="L full"></div>
+<div id="black" class="L full"></div>
+
+<script>
+const LOGO='logo_hd.png';
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+function bez(x1,y1,x2,y2){return p=>{let lo=0,hi=1,u=.5;for(let i=0;i<28;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(x<p)lo=u;else hi=u;}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u;};}
+const ramp=bez(.7,0,.2,1), out=bez(.16,1,.3,1), inn=bez(.7,0,.84,0), io=bez(.65,0,.35,1);
+const back=p=>{const c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);};
+const show=(el,o)=>{el.style.opacity=o;el.style.visibility=o>0.001?'visible':'hidden';};
+
+/* page states: 0 mushaf, 1 sirah, 2 ulama, 3 quotes (blank), 4 translation (blank) */
+const W=[{src:'2_mushaf_v2.png',w:1536,h:1024,fy:.55},{src:'3_sirah_royal.png',w:864,h:1536,fy:.47},{src:'4_ulama.png',w:864,h:1536,fy:.58},null,null];
+const LABEL=['القرآن الكريم وعلومه','السيرة النبوية','كلام العلماء والعلوم الشرعية','كلام العلماء والعلوم الشرعية',''];
+function paint(el,st,side,k){
+  if(!W[st]){el.style.backgroundImage='none';el.style.boxShadow='none';return;}
+  el.style.boxShadow='';
+  const s=Math.max(792/W[st].w,497/W[st].h)*k, wd=W[st].w*s, ht=W[st].h*s;
+  const x=-(wd-792)/2-(side?422:0), y=-(ht-497)*W[st].fy;
+  el.style.backgroundImage=`url(${W[st].src})`;el.style.backgroundSize=`${wd}px ${ht}px`;el.style.backgroundPosition=`${x}px ${y}px`;}
+let curLabel=-1;
+function setLabel(i){if(curLabel>=0&&LABEL[i]===LABEL[curLabel]){curLabel=i;return;}curLabel=i;
+  $('title').innerHTML=LABEL[i].split(' ').map(w=>`<span>${w}</span>`).join(' ');}
+
+/* curled page: N chained strips, textures drawn on canvas */
+const PW=427,PH=548,NS=26,SW=PW/NS,SC=2;
+const texF=document.createElement('canvas'),texB=document.createElement('canvas');
+[texF,texB].forEach(c=>{c.width=PW*SC;c.height=PH*SC;});
+function pageTex(c,st,side,k){const g=c.getContext('2d');g.setTransform(SC,0,0,SC,0,0);g.filter='none';g.globalAlpha=1;
+  const bx=side?478:51;g.drawImage($('im_book'),bx*1.6,8*1.6,PW*1.6,PH*1.6,0,0,PW,PH);
+  if(!W[st])return;const wx=side?33:38,ww=side?370:361,wy=20,wh=497;
+  const s=Math.max(792/W[st].w,497/W[st].h)*k,wd=W[st].w*s,ht=W[st].h*s;
+  const x=-(wd-792)/2-(side?422:0),y=-(ht-497)*W[st].fy;
+  g.save();g.beginPath();g.rect(wx,wy,ww,wh);g.clip();g.globalAlpha=.93;g.filter='sepia(.18) contrast(1.06) brightness(.97)';
+  g.drawImage($('im'+st),wx+x,wy+y,wd,ht);g.filter='none';g.globalAlpha=1;
+  const e=(x0,y0,x1,y1)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'rgba(80,50,20,.45)');gr.addColorStop(1,'rgba(80,50,20,0)');g.fillStyle=gr;g.fillRect(wx,wy,ww,wh);};
+  e(wx,0,wx+18,0);e(wx+ww,0,wx+ww-18,0);e(0,wy,0,wy+18);e(0,wy+wh,0,wy+wh-18);g.restore();}
+const STR=[];{let par=$('leaf');for(let i=0;i<NS;i++){const d=document.createElement('div');d.className='st';
+  d.style.left=(i?SW:0)+'px';d.style.width=(SW+.8)+'px';
+  const f=document.createElement('canvas'),b=document.createElement('canvas');b.className='bk';
+  [f,b].forEach(c=>{c.width=Math.ceil((SW+.8)*SC);c.height=PH*SC;c.style.width=(SW+.8)+'px';d.appendChild(c);});
+  par.appendChild(d);STR.push({d,f,b});par=d;}}
+function drawLeaf(stF,stB,k,p){pageTex(texF,stF,1,k);pageTex(texB,stB,0,k);
+  const th=180*p,bend=Math.sin(Math.PI*p)*62;let prev=0;
+  STR.forEach((s,i)=>{const u=i/(NS-1),A=th+bend*(.42-Math.pow(u,1.4));
+    s.d.style.transform=`rotateY(${-(A-prev)}deg)`;prev=A;
+    const cw=s.f.width;s.f.getContext('2d').clearRect(0,0,cw,PH*SC);s.b.getContext('2d').clearRect(0,0,cw,PH*SC);
+    s.f.getContext('2d').drawImage(texF,Math.round(i*SW*SC),0,cw,PH*SC,0,0,cw,PH*SC);
+    const bx=Math.round((PW-(i*SW+SW+.8))*SC);s.b.getContext('2d').drawImage(texB,Math.max(0,bx),0,cw,PH*SC,0,0,cw,PH*SC);
+    const r=A*Math.PI/180,cf=Math.cos(r),sn=Math.sin(r);
+    s.f.style.filter=`brightness(${(.52+.48*Math.max(0,cf)+.10*Math.max(0,Math.sin(r*2))).toFixed(3)})`;
+    s.b.style.filter=`brightness(${(.52+.48*Math.max(0,-cf)+.08*Math.max(0,-Math.sin(r*2))).toFixed(3)})`;});
+  const r=th*Math.PI/180,sn=Math.sin(r),cs=Math.cos(r);
+  if(cs>=0){const w=PW*cs+70*sn;$('shR').style.background=`linear-gradient(to right,rgba(10,4,2,${(.55*sn).toFixed(3)}) 0,rgba(10,4,2,${(.3*sn).toFixed(3)}) ${(w*.6).toFixed(0)}px,rgba(10,4,2,0) ${w.toFixed(0)}px)`;$('shL').style.background='none';}
+  else{const w=PW*-cs+70*sn;$('shL').style.background=`linear-gradient(to left,rgba(10,4,2,${(.55*sn).toFixed(3)}) 0,rgba(10,4,2,${(.3*sn).toFixed(3)}) ${(w*.6).toFixed(0)}px,rgba(10,4,2,0) ${w.toFixed(0)}px)`;$('shR').style.background='none';}}
+
+/* quotes (verified in al-Maktaba al-Shamela) */
+const Q=[{el:'qr',lines:['إنَّ هذا العلمَ دينٌ،','فانظروا عمَّن','تأخذون دينَكم'],by:'محمد بن سيرين',src:'مقدمة صحيح مسلم'},
+         {el:'ql',lines:['الإسنادُ من الدِّين،','ولولا الإسنادُ','لقال مَن شاء ما شاء'],by:'عبد الله بن المبارك',src:'مقدمة صحيح مسلم'}];
+Q.forEach(q=>{$(q.el).innerHTML=`<div class="q">${q.lines.map((l,i)=>`<div class="ln" style="transform:rotate(${[-.6,.4,-.3][i]}deg) translateX(${[4,-6,2][i]}px)">${l}</div>`).join('')}</div><div class="by">${q.by}</div><div class="src">${q.src}</div>`;});
+// pen sweep: reveal from the right (Arabic) or left (English) with a soft edge
+function sweep(el,k,rtl=true){const p=(k*112-6).toFixed(1);
+  const g=rtl?`linear-gradient(to left,#000 ${p}%,transparent ${(+p+6).toFixed(1)}%)`:`linear-gradient(to right,#000 ${p}%,transparent ${(+p+6).toFixed(1)}%)`;
+  el.style.webkitMaskImage=g;el.style.maskImage=g;}
+
+/* translation rows */
+const ROWS=[['القرآن الكريم وعلومه','The Qur’an & its Sciences'],['السيرة النبوية','The Prophetic Seerah'],['العلوم الشرعية','Islamic Sciences']];
+const TR=ROWS.map((r,i)=>{const d=document.createElement('div');d.className='tr';d.style.top=(150+i*115)+'px';
+  d.innerHTML=`<div class="fa">${r[0]}</div><div class="fb">${r[1]}</div>`;$('rows').appendChild(d);return d;});
+
+/* Sharia sciences come out of the book */
+const SCI=['التفسير','علوم القرآن','الحديث','العلل والرجال','أصول الفقه','الفقه','العقيدة','علوم اللغة'];
+const CH=SCI.map((s,i)=>{const d=document.createElement('div');d.className='chip L';d.textContent=s;$('chips').appendChild(d);return {el:d,i};});
+function layoutChips(){const rows=[CH.slice(0,4),CH.slice(4)];
+  rows.forEach((r,ri)=>{const ws=r.map(c=>c.el.offsetWidth);const gap=18;const tot=ws.reduce((a,b)=>a+b,0)+gap*(r.length-1);
+    let x=540+tot/2;r.forEach((c,j)=>{x-=ws[j];c.tx=x;c.ty=1296+ri*96;x-=gap;});});}
+layoutChips();
+
+/* logo pieces */
+const P768=s=>s.map(([x,y])=>`${(x/7.68).toFixed(2)}% ${(y/7.68).toFixed(2)}%`).join(',');
+const R=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const A0=11.25;
+const PIECES=[
+ {poly:R(168,342,598,674),from:[0,700,-14,.7],t0:A0+.45},
+ {poly:[[432.5,100],[503,100],[503,375],[330,375],[330,345],[420,321],[440,295],[460,245],[457.5,205],[432.5,187.5]],from:[520,-560,40,1.3],t0:A0+.70},
+ {poly:[[390,87.5],[431.5,87.5],[431.5,187.5],[435,210],[430,315],[395,322.5],[395,180]],from:[40,-900,-25,1.4],t0:A0+.80},
+ {poly:[[257.5,80],[394,80],[394,320],[330,342.5],[257.5,342.5]],from:[-560,-480,-35,1.3],t0:A0+.90},
+ {poly:R(256,681,314,737),from:[-620,520,-90,2],t0:A0+1.00},
+ {poly:R(324,681,380,737),from:[-300,820,60,2],t0:A0+1.06},
+ {poly:R(386,681,446,737),from:[0,900,-40,2],t0:A0+1.12},
+ {poly:R(454,681,506,737),from:[320,820,80,2],t0:A0+1.18},
+ {poly:R(510,681,564,737),from:[640,520,-70,2],t0:A0+1.24}];
+PIECES.forEach(p=>{const d=document.createElement('div');d.className='pc L';d.innerHTML=`<img src="${LOGO}">`;
+  d.style.clipPath=`polygon(${P768(p.poly)})`;p.el=d;$('pieces').appendChild(d);});
+const target=[150+480/768*780,490+392/768*780];
+const WC=[{w:0,from:[-430,-420,-24]},{w:1,from:[430,-380,22]},{w:2,from:[0,-640,-6]}].map((c,i)=>{
+  const d=document.createElement('div');d.className='wcard L';d.style.backgroundImage=`url(${W[c.w].src})`;
+  $('pieces').appendChild(d);c.el=d;c.t0=A0+.6+i*.12;return c;});
+
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const gctx=$('grain').getContext('2d'),gimg=gctx.createImageData(540,960);
+['gc1','gl1','gl2','gl3','gl4'].forEach(id=>{const L=$(id).getTotalLength();$(id).style.strokeDasharray=L;$(id).dataset.L=L;});
+const draw=(id,k)=>{$(id).style.strokeDashoffset=$(id).dataset.L*(1-k);};
+
+const F=[4.4,5.4,6.65,9.0];
+const LT=[3.75,4.9,5.9,5.9,9.0];
+const DUR=A0+2.75;
+window.render=function(t){
+  const s0=t<1.32;show($('s0'),s0?1:0);
+  if(s0){const k=ramp(seg(t,0,1.3)), wh=inn(seg(t,1.05,1.3));
+    $('s0').style.transform=`translateY(${150*k+700*wh}px) scale(${1.18+.32*k})`;
+    $('s0').style.filter=`blur(${wh*18}px) brightness(${1+wh*.4})`;}
+  const s1=t>=1.2&&t<3.5;show($('s1'),s1?1:0);
+  if(s1){const wi=out(seg(t,1.2,1.45)), cr=ramp(seg(t,1.2,2.45)), dive=inn(seg(t,2.85,3.45));
+    const ty=lerp(-1012,0,cr)-(1-wi)*600, s=lerp(1.9,1.3,cr)*(1+2.6*dive), rx=lerp(12,0,cr);
+    $('s1').style.transform=`perspective(1600px) translateY(${ty}px) rotateX(${rx}deg) scale(${s})`;
+    $('s1').style.filter=`blur(${(1-wi)*16+dive*6}px)`;
+    const sy=lerp(-10,1930,io(seg(t,1.85,2.5)));
+    $('scan').style.top=sy+'px';show($('scan'),t>1.85&&t<2.52?1:0);
+    $('bp').style.clipPath=`inset(0 0 ${1920-Math.max(0,sy)}px 0)`;
+    $('man').style.filter=`brightness(${1-.25*seg(t,1.85,2.5)})`;
+    $('lines').style.opacity=1-.85*seg(t,2.5,2.85);
+    show($('bookl'),seg(t,2.45,2.65));}
+
+  const END2=11.55;
+  const s2o=seg(t,3.3,3.55)*(1-seg(t,11.25,11.5));show($('s2'),t<END2?s2o:0);
+  if(s2o>0&&t<END2){
+    const ent=out(seg(t,3.3,4.2)), orb=io(seg(t,3.3,10.9));
+    $('book').style.transform=`translateY(${(1-ent)*120}px) rotateX(${lerp(30,10,ent)}deg) rotateY(${lerp(-12,10,orb)}deg) rotateZ(${lerp(-2,1.5,orb)}deg)`;
+    const go=io(seg(t,10.85,11.45));
+    $('s2').style.transform=`translateY(${-150*go}px) scale(${1-.65*go})`;$('s2').style.filter=`blur(${go*6}px)`;
+    let st=0;for(const f of F) if(t>=f+.55) st++;
+    const fl=F.find(f=>t>=f&&t<f+.55);
+    const kb=1.03+.04*seg(t,3.3,11);
+    if(fl!==undefined){const p=io(seg(t,fl,fl+.55));
+      paint($('wl'),st,0,kb);paint($('wr'),st+1,1,kb);
+      $('leaf').style.visibility='visible';drawLeaf(st,st+1,kb,p);
+      if(p>.5)setLabel(st+1);
+    } else {paint($('wl'),st,0,kb);paint($('wr'),st,1,kb);$('leaf').style.visibility='hidden';$('shR').style.background='none';$('shL').style.background='none';setLabel(st);}
+    const lt=LT[curLabel], tOut=seg(t,8.9,9.15);
+    [...$('title').children].forEach((s,i)=>{const k=out(seg(t,lt+i*.09,lt+.45+i*.09))*(1-tOut);
+      s.style.opacity=k;s.style.filter=`blur(${(1-k)*12}px)`;s.style.transform=`translateY(${(1-k)*24}px)`;});
+    [...$('dots').children].forEach((d,i)=>{const on=i===Math.min(curLabel,2);
+      d.style.background=on?'rgba(217,181,106,.7)':'transparent';d.style.boxShadow=on?'0 0 10px rgba(217,181,106,.6)':'none';});
+    $('pool').style.opacity=seg(t,6.0,6.5)*(1-seg(t,8.75,9.05));$('dots').style.opacity=.85*seg(t,3.9,4.2)*(1-seg(t,6.0,6.3));
+    CH.forEach(c=>{const a=6.0+c.i*.08,k=out(seg(t,a,a+.55)),kk=1-seg(t,8.75,9.05);
+      const x0=540-c.el.offsetWidth/2, y0=1010;
+      c.el.style.left=lerp(x0,c.tx,k)+'px';c.el.style.top=lerp(y0,c.ty,k)+'px';
+      c.el.style.transform=`scale(${lerp(.3,1,k)}) translate(${Math.cos(t*1.3+c.i*1.7)*4*k}px,${Math.sin(t*1.7+c.i)*6*k}px)`;
+      c.el.style.opacity=seg(t,a,a+.15)*kk;c.el.style.filter=`blur(${(1-k)*6}px)`;});
+    const qa=[7.25,7.95], qOut=1-seg(t,8.85,9.0);
+    Q.forEach((q,qi)=>{const box=$(q.el);box.style.visibility=(t>=7.15&&t<9.0)?'visible':'hidden';
+      const ls=[...box.querySelectorAll('.ln')];
+      ls.forEach((l,i)=>{sweep(l,seg(t,qa[qi]+i*.2,qa[qi]+.24+i*.2));l.style.opacity=.9*qOut;});
+      const e0=qa[qi]+ls.length*.2;
+      sweep(box.querySelector('.by'),seg(t,e0,e0+.2));sweep(box.querySelector('.src'),seg(t,e0+.12,e0+.3));
+      box.querySelector('.by').style.opacity=.9*qOut;box.querySelector('.src').style.opacity=.8*qOut;});
+    const ta=9.65;
+    TR.forEach((r,i)=>{r.style.visibility=t>=ta?'visible':'hidden';
+      sweep(r.children[0],seg(t,ta+i*.13,ta+.3+i*.13));
+      const f=io(seg(t,10.05+i*.16,10.6+i*.16));
+      r.style.transform=`rotateY(${-180*f}deg) translateZ(${Math.sin(Math.PI*f)*40}px)`;
+      r.children[1].style.textShadow=f>.4&&f<1?'0 0 14px rgba(232,194,122,.9)':'none';});
+  }
+
+  const s4o=seg(t,A0,A0+.2);show($('s4'),s4o);
+  if(s4o>0){
+    const g=out(seg(t,A0+.1,A0+.65));['gc1','gl1','gl2','gl3','gl4'].forEach(id=>draw(id,g));
+    $('guide').style.opacity=1-seg(t,A0+1.45,A0+1.8);
+    $('gc2').style.opacity=.6*seg(t,A0+.25,A0+.5);
+    $('disc').style.transform=`scale(${Math.max(0,back(seg(t,A0+.3,A0+.7)))})`;
+    PIECES.forEach(p=>{const k=out(seg(t,p.t0,p.t0+.6));const [fx,fy,fr,fs]=p.from;
+      p.el.style.transform=`translate(${fx*(1-k)}px,${fy*(1-k)}px) rotate(${fr*(1-k)}deg) scale(${lerp(fs,1,k)})`;
+      p.el.style.filter=`blur(${(1-k)*7}px)`;p.el.style.opacity=seg(t,p.t0-.05,p.t0+.15);});
+    WC.forEach(c=>{const k=io(seg(t,c.t0,c.t0+.6));const [fx,fy,fr]=c.from;
+      c.el.style.left=(target[0]-75+fx*(1-k))+'px';c.el.style.top=(target[1]-105+fy*(1-k))+'px';
+      c.el.style.transform=`rotate(${fr*(1-k)}deg) scale(${lerp(1,.05,Math.pow(k,1.6))})`;
+      c.el.style.opacity=seg(t,c.t0-.05,c.t0+.1)*(1-seg(t,c.t0+.45,c.t0+.6));});
+    const L0=A0+1.55;$('logo').style.opacity=seg(t,L0,L0+.25);
+    const pu=Math.sin(Math.PI*seg(t,L0,L0+.6));
+    $('disc').style.boxShadow=`0 0 0 3px rgba(181,138,69,.9),0 0 ${60+80*pu}px rgba(201,160,90,${.35+.3*pu})`;
+    const sh=seg(t,L0+.2,L0+.75);$('shine').firstElementChild.style.left=lerp(-260,900,sh)+'px';$('shine').style.opacity=sh>0&&sh<1?1:0;
+    const ex=inn(seg(t,DUR-.4,DUR));$('s4').style.transform=`scale(${1+.35*ex})`;$('s4').style.transformOrigin='540px 880px';
+  }
+  show($('flash'),Math.max(0,1-Math.abs(t-3.33)/0.13)*.7);
+  show($('black'),Math.max(1-out(seg(t,0,.45)),inn(seg(t,DUR-.4,DUR))));
+  seed=1+Math.floor(t*30)*131;const d=gimg.data;for(let i=0;i<d.length;i+=4){const v=rnd()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
+  gctx.putImageData(gimg,0,0);
+};
+render(0);
+</script></body></html>
